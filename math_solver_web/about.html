@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Cambrimath</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+:root {
+    --left-panel-bg: #0c1e3c;
+    --right-panel-bg: #f4f7fb;
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #333333;
+    --accent-color: #0077b6;
+    --link-color: #00b4d8;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition-speed: 0.3s;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--right-panel-bg);
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg, #0c1e3c, #004e89);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  nav .logo i { color: #00b4d8; font-size: 1.9rem; }
+  nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  nav .nav-links li a {
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav .user-profile {
+    color: var(--primary-text-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  nav .user-profile:hover { color: #00b4d8; }
+
+    /* About Section */
+    .about {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .about h1 {
+      font-size: 2.2rem;
+      color: #0c1e3c;
+      margin-bottom: 20px;
+    }
+    .about p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* Team Section */
+    .team {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .team h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      color: #0c1e3c;
+    }
+    .team-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .member {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .member:hover {
+      transform: translateY(-5px);
+    }
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      object-fit: cover;
+    }
+    .member h3 {
+      margin: 10px 0 5px;
+      color: #0c1e3c;
+    }
+    .member p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+        /* Footer */
+    footer {
+      background: #0c1e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><i class="fa-solid fa-graduation-cap"></i> CambriMath</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="auth.html">Past Papers</a></li>
+    <li><a href="calculator.html">Help</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div id="userLogo" class="user-profile"><i class="fa-solid fa-user-circle"></i></div>
+</nav>
+
+<!-- About Section -->
+<section class="about">
+  <h1>About Us!</h1>
+  <p>
+    Cambrimath is a learning platform dedicated to helping GCE/IGCSE/Pearson students strengthen their
+    understanding of mathematics through past papers, conceptual resources, and 
+    interactive practice.  
+    <br><br>
+    Our mission is to make exam preparation easier and more effective, while our
+    vision is to empower students worldwide to excel in mathematics.
+  </p>
+</section>
+
+<!-- Team Section -->
+<section class="team">
+  <h2>Meet Our Team</h2>
+  <div class="team-members">
+    <div class="member">
+      <img src="Fatimaaaaaa.jpg" alt="Team Leader">
+      <h3>Fatima Furqam</h3>
+      <p>Leader & Mathematics Expert</p>
+    </div>
+    <div class="member">
+      <img src="Vanshika.jpg" alt="Team Member">
+      <h3>Vanshika</h3>
+      <p>Web Developer</p>
+    </div>
+    <div class="member">
+      <img src="Apee.jpg" alt="Team Member">
+      <h3>Afshan Furqan</h3>
+      <p>Content Creator</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>&copy; 2025 Cambrimath. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

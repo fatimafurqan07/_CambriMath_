@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cambrimath Past Papers</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f4f7fb;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+    --left-panel-bg: #0c1e3c;
+    --right-panel-bg: #f4f7fb;
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #333333;
+    --accent-color: #0077b6;
+    --link-color: #00b4d8;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition-speed: 0.3s;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--right-panel-bg);
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg, #0c1e3c, #004e89);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  nav .logo i { color: #00b4d8; font-size: 1.9rem; }
+  nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  nav .nav-links li a {
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav .user-profile {
+    color: var(--primary-text-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  nav .user-profile:hover { color: #00b4d8; }
+
+    /* Sections */
+    section { padding: 60px 20px; }
+    #home { text-align: center; }
+
+    /* Description */
+    .description {
+      max-width: 850px;
+      margin: 40px auto;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Footer */
+    footer {
+      background: #0c1e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><i class="fa-solid fa-graduation-cap"></i> CambriMath</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="auth.html">Past Papers</a></li>
+    <li><a href="calculator.html">Help</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div id="userLogo" class="user-profile"><i class="fa-solid fa-user-circle"></i></div>
+</nav>
+
+<!-- Home Section -->
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="img1.jpg"  width="355px"  class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="img2.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="img3.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+  <!-- Description -->
+  <div class="description">
+    <p>
+      Cambrimath is designed to help students prepare for exams by practicing past papers,
+      exploring mathematical concepts, and accessing valuable resources.
+      <br><br>
+      This platform brings together <strong>interactive practice, explanations, and exam resources</strong>
+      to make learning more engaging and effective.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Cambrimath. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

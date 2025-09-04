@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Cambrimath</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --left-panel-bg: #0c1e3c;
+    --right-panel-bg: #f4f7fb;
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #333333;
+    --accent-color: #0077b6;
+    --link-color: #00b4d8;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition-speed: 0.3s;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--right-panel-bg);
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg, #0c1e3c, #004e89);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  nav .logo i { color: #00b4d8; font-size: 1.9rem; }
+  nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  nav .nav-links li a {
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav .user-profile {
+    color: var(--primary-text-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  nav .user-profile:hover { color: #00b4d8; }
+
+  /* Contact Container */
+  .contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px;
+  }
+
+  /* Left Side */
+  .contact-info {
+    background: #0c1e3c;
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-info h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-left: 4px solid #00b4d8;
+    padding-left: 10px;
+  }
+  .contact-info p {
+    margin: 10px 0;
+    font-size: 1rem;
+  }
+  .contact-info i {
+    margin-right: 10px;
+    color: #00b4d8;
+  }
+  .social-icons {
+    margin-top: 20px;
+  }
+  .social-icons a {
+    color: white;
+    margin-right: 15px;
+    font-size: 1.3rem;
+    transition: 0.3s;
+  }
+  .social-icons a:hover { color: #00b4d8; }
+
+  /* Right Side */
+  .contact-form {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  }
+  .contact-form h2 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    color: #0c1e3c;
+  }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-family: inherit;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: #00b4d8;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0,180,216,0.3);
+  }
+  .contact-form button {
+    width: 100%;
+    padding: 14px;
+    background: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .contact-form button:hover { background: #005f8a; }
+
+  /* Google Map */
+  .map {
+    grid-column: span 2;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+      /* Footer */
+    footer {
+      background: #0c1e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+  /* Responsive */
+  @media(max-width: 900px) {
+    .contact-container {
+      grid-template-columns: 1fr;
+    }
+    .map { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav>
+  <div class="logo"><i class="fa-solid fa-graduation-cap"></i> Cambrimath</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="auth.html">Past Papers</a></li>
+    <li><a href="calculator.html">Resources</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="contact-container">
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <h2>Get in Touch</h2>
+    <p><i class="fas fa-phone"></i> ‪+92 300 1234567‬</p>
+    <p><i class="fas fa-envelope"></i> support@cambrimath.com</p>
+    <p><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</p>
+
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="contact-form">
+    <h2>Send us a Message</h2>
+    <form onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Subject" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+<footer>
+  <p>&copy; 2025 Cambrimath. All Rights Reserved.</p>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cambrimath Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<style>
+:root {
+    --left-panel-bg: #0c1e3c;
+    --right-panel-bg: #f4f7fb;
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #333333;
+    --accent-color: #0077b6;
+    --link-color: #00b4d8;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition-speed: 0.3s;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--right-panel-bg);
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg, #0c1e3c, #004e89);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  nav .logo i { color: #00b4d8; font-size: 1.9rem; }
+  nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  nav .nav-links li a {
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav .user-profile {
+    color: var(--primary-text-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  nav .user-profile:hover { color: #00b4d8; }
+
+
+  /* Sidebar + main */
+  .main-content-wrapper { display: flex; flex-grow: 1; }
+  aside {
+    width: 250px;
+    background: var(--left-panel-bg);
+    padding: 20px;
+    color: white;
+  }
+  aside h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+  }
+  .chapter button {
+    width: 100%;
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .topics { display: none; flex-direction: column; margin-left: 10px; }
+  .topics button, .topics a {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.8);
+    text-align: left;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .topics button:hover, .topics a:hover { color: var(--link-color); }
+
+  main {
+    flex-grow: 1;
+    padding: 20px;
+  }
+  .card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Calculator */
+  .calculator {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+  }
+  .calculator-screen {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 15px;
+    text-align: right;
+    padding: 10px;
+    font-size: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+  .calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .calculator-keys button {
+    padding: 15px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #0077b6;
+    color: white;
+  }
+  .calculator-keys button:hover { background: #005f8a; }
+  .span-two { grid-column: span 2; }
+      /* Footer */
+    footer {
+      background: #0c1e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><i class="fa-solid fa-graduation-cap"></i> Cambrimath</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="auth.html">Past Papers</a></li>
+    <li><a href="calculator.html">Help</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="main-content-wrapper">
+  <!-- Sidebar -->
+  <aside>
+    <h2>Chapters</h2>
+    <div class="chapter">
+      <button onclick="toggleChapter(this)">Calculator <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="topics">
+        <button onclick="showCalculator()">Open Calculator</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+    <div id="content" class="card">
+      <p>Select "Calculator" from sidebar to open.</p>
+    </div>
+  </main>
+</div>
+<footer>
+  <p>&copy; 2025 Cambrimath. All Rights Reserved.</p>
+</footer>
+<script>
+  function toggleChapter(btn) {
+    const topics = btn.nextElementSibling;
+    topics.style.display = topics.style.display === "flex" ? "none" : "flex";
+  }
+
+  function showCalculator() {
+    document.getElementById("content").innerHTML = `
+      <h3>Cambrimath Calculator</h3>
+      <div class="calculator">
+        <input type="text" id="calc-screen" class="calculator-screen" disabled />
+        <div class="calculator-keys">
+          <button>(</button>
+          <button>)</button>
+          <button>%</button>
+          <button>/</button>
+          <button>7</button>
+          <button>8</button>
+          <button>9</button>
+          <button>*</button>
+          <button>4</button>
+          <button>5</button>
+          <button>6</button>
+          <button>-</button>
+          <button>1</button>
+          <button>2</button>
+          <button>3</button>
+          <button>+</button>
+          <button>0</button>
+          <button>.</button>
+          <button class="span-two">=</button>
+          <button class="span-two" onclick="clearScreen()">C</button>
+        </div>
+      </div>
+    `;
+    initCalc();
+  }
+
+  function initCalc() {
+    const screen = document.getElementById("calc-screen");
+    const buttons = document.querySelectorAll(".calculator-keys button");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.textContent === "=") {
+          try {
+            screen.value = eval(screen.value);
+          } catch {
+            screen.value = "Error";
+          }
+        } else if (btn.textContent === "C") {
+          screen.value = "";
+        } else {
+          if (btn.textContent !== "=") {
+            screen.value += btn.textContent;
+          }
+        }
+      });
+    });
+  }
+
+  function clearScreen() {
+    document.getElementById("calc-screen").value = "";
+  }
+</script>
+</body>
+</html>

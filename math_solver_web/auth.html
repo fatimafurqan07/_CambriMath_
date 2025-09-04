@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cambrimath Past Papers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root {
+    --left-panel-bg: #0c1e3c;
+    --right-panel-bg: #f4f7fb;
+    --primary-text-color: #ffffff;
+    --secondary-text-color: #333333;
+    --accent-color: #0077b6;
+    --link-color: #00b4d8;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition-speed: 0.3s;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--right-panel-bg);
+    color: var(--secondary-text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg, #0c1e3c, #004e89);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  nav .logo {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  nav .logo i { color: #00b4d8; font-size: 1.9rem; }
+  nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  nav .nav-links li a {
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav .user-profile {
+    color: var(--primary-text-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  nav .user-profile:hover { color: #00b4d8; }
+
+  /* Sidebar */
+  .main-content-wrapper { display: flex; flex-grow: 1; overflow: hidden; padding: 20px; }
+  aside {
+    width: 280px;
+    background: var(--left-panel-bg);
+    padding: 30px 20px;
+    box-shadow: var(--card-shadow);
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  aside h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: var(--primary-text-color);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+  }
+  .chapter { margin-bottom: 20px; }
+  .chapter > button {
+    width: 100%;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    padding: 12px 15px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chapter > button.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left: 4px solid var(--accent-color);
+    padding-left: 11px;
+  }
+  .topics {
+    margin-top: 10px;
+    padding-left: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topics.open { display: flex; }
+  .topics button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: left;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .topics button:hover { color: var(--link-color); }
+  .topics button.active { color: var(--link-color); font-weight: 600; }
+
+  /* Questions */
+  main { flex-grow: 1; padding: 0 20px; display: flex; flex-direction: column; }
+  .question, #explanation-container {
+    background: var(--card-bg);
+    border-radius: 0;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Overlay for auth */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+  .overlay.active { display: flex; }
+
+  .auth-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .auth-form h2 {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0c1e3c;
+  }
+  .auth-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  .auth-form button {
+    width: 100%;
+    padding: 12px;
+    background: #0077b6;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .auth-form button:hover { background: #005f8a; }
+  .auth-form p { margin-top: 15px; font-size: 0.9rem; }
+  .auth-form a { color: #0077b6; cursor: pointer; font-weight: 600; }
+
+      /* Footer */
+    footer {
+      background: #0c1e3c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><i class="fa-solid fa-graduation-cap"></i> CambriMath</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="auth.html">Past Papers</a></li>
+    <li><a href="calculator.html">Help</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div id="userLogo" class="user-profile"><i class="fa-solid fa-user-circle"></i></div>
+</nav>
+
+<!-- Auth Modal -->
+<div id="authOverlay" class="overlay">
+  <div id="authForm" class="auth-form">
+    <h2>Sign In</h2>
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Password" required>
+    <button id="authSubmit">Sign In</button>
+    <p>Don’t have an account? <a id="toggleForm">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- Old Content -->
+<div class="main-content-wrapper">
+<!-- Sidebar -->
+<aside>
+  <h2>Chapters</h2>
+
+  <!-- Integers, HCF/LCM, Prime Numbers, Sig Figs, Dec Places -->
+  <div class="chapter">
+    <button onclick="toggleChapter(this, this.parentElement)">
+      Integers, HCF/LCM, Prime Numbers, Sig Figs, Dec Places 
+      <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="topics">
+      <a href="https://megalecture.com/wp-content/uploads/2021/05/11.1_intergers_hcf_lcm__prime_numbers_sig_figs_dec_places_-cie_igcse_maths_0580-ext_theory-ms.pdf" style="color: white;">Topicals</a>
+      <a href="https://megalecture.com/wp-content/uploads/2021/05/11.1_intergers_hcf_lcm__prime_numbers_sig_figs_dec_places_-cie_igcse_maths_0580-ext_theory-qp.pdf" style="color: white;">More Topicals</a>
+      <button onclick="showExplanation('Numbers', 'Integers & Related Topics')">Explanation</button>
+    </div>
+  </div>
+
+  <!-- Standard Form -->
+  <div class="chapter">
+    <button onclick="toggleChapter(this, this.parentElement)">
+      Standard Form <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="topics">
+      <a href="https://megalecture.com/wp-content/uploads/2021/05/17.2_standard_form_-cie_igcse_maths_0580-ext_theory-ms.pdf" style="color: white;">Topicals</a>
+      <a href="https://megalecture.com/wp-content/uploads/2021/05/17.2_standard_form_-cie_igcse_maths_0580-ext_theory-qp.pdf" style="color: white;">More Topicals</a>
+      <button onclick="showExplanation('Numbers', 'Standard Form')">Explanation</button>
+    </div>
+  </div>
+
+  <!-- Arc -->
+  <div class="chapter">
+    <button onclick="toggleChapter(this, this.parentElement)">
+      Arc length and sector area <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="topics">
+      <a href="https://megalecture.com/wp-content/uploads/2024/02/arc-length-and-area-of-sector-worksheet.pdf" target="_blank" rel="noopener" style="color: white;">Topicals</a>
+      <a href="https://megalecture.com/wp-content/uploads/2024/02/arc-length-and-area-of-sector-worksheet-markscheme.pdf" target="_blank" rel="noopener" style="color: white;">More Topicals</a>
+      <button onclick="showExplanation('Geometry', 'Arc length and sector area')">Explanation</button>
+    </div>
+  </div>
+</aside>
+
+
+  <main>
+    <div id="questions-container">
+      <p>Select a chapter and topic to start practicing.</p>
+    </div>
+    <div id="explanation-container" style="display:none;"></div>
+  </main>
+</div>
+<footer>
+  <p>&copy; 2025 Cambrimath. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function toggleChapter(button, chapterElement) {
+    const topics = chapterElement.querySelector(".topics");
+    const isActive = button.classList.contains("active");
+    document.querySelectorAll(".chapter > button").forEach((btn) => btn.classList.remove("active"));
+    document.querySelectorAll(".topics").forEach((t) => t.classList.remove("open"));
+
+    if (!isActive) {
+      button.classList.add("active");
+      topics.classList.add("open");
+    }
+  }
+
+  function calcArc() {
+    const mode = document.getElementById("arcMode").value;
+    const r = parseFloat(document.getElementById("arcR").value);
+    const thetaIn = parseFloat(document.getElementById("arcTheta").value);
+    const out = document.getElementById("arcOut");
+
+    if (isNaN(r) || isNaN(thetaIn) || r <= 0) {
+      out.innerHTML = `<span style="color:#b00020">Please enter a positive radius and an angle.</span>`;
+      return;
+    }
+
+    const thetaRad = mode === "deg" ? (thetaIn * Math.PI) / 180 : thetaIn;
+    const L = r * thetaRad;
+    const A = 0.5 * r * r * thetaRad;
+    const thetaDeg = mode === "deg" ? thetaIn : (thetaIn * 180) / Math.PI;
+    const Ldeg = (thetaDeg / 360) * 2 * Math.PI * r;
+    const Adeg = (thetaDeg / 360) * Math.PI * r * r;
+
+    out.innerHTML = `
+      <div><strong>Arc length</strong> L = rθ = <code>${L.toFixed(4)}</code></div>
+      <div><strong>Sector area</strong> A = ½r²θ = <code>${A.toFixed(4)}</code></div>
+      <details style="margin-top:8px;">
+        <summary>See degree-form equivalents</summary>
+        <div>Using degrees: L = (θ/360)·2πr = ${Ldeg.toFixed(4)}</div>
+        <div>Using degrees: A = (θ/360)·πr² = ${Adeg.toFixed(4)}</div>
+      </details>
+    `;
+    if (window.MathJax?.typesetPromise) MathJax.typesetPromise([out]);
+  }
+
+  function showExplanation(chapter, topic) {
+    const explanationContainer = document.getElementById("explanation-container");
+    const questionsContainer = document.getElementById("questions-container");
+
+    explanationContainer.style.display = "block";
+
+    if (topic === "Standard Form") {
+      explanationContainer.innerHTML = `
+        <h3>${chapter} - ${topic}</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/S_TdmHME730?si=KZ5rcGiZlbmFGWpW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <br><hr><br>
+        <p>Standard form is a way of writing very big or very small numbers in a neat and simple way. A number is in standard form when it is written as 
+𝐴
+×
+10
+𝑛
+A×10
+n
+, where 
+𝐴
+A is a number between 1 and 10. For example, 
+3.15
+×
+10
+6
+3.15×10
+6
+ is standard form because 3.15 is between 1 and 10. If the first number is bigger than 10, like 
+31.5
+×
+10
+6
+31.5×10
+6
+, then it is not standard form. To fix it, we move the decimal point to make it between 1 and 10, so 
+31.5
+×
+10
+6
+31.5×10
+6
+ becomes 
+3.15
+×
+10
+7
+3.15×10
+7
+.
+
+When moving the decimal, the power of 10 changes. If you move the decimal point to the left, the power increases. If you move it to the right, the power decreases. For example, 
+0.00781
+×
+10
+10
+0.00781×10
+10
+ is not standard form because 0.00781 is less than 1. Moving the decimal to the right makes it 
+7.81
+×
+10
+7
+7.81×10
+7
+, which is correct.
+
+A simple way to remember this is: Right means reduce the power, Left means lift (increase) the power. Standard form is very useful in science and maths because it makes handling very large numbers, like populations, or very small numbers, like atoms, much easier.</p>
+      `;
+    } else if (topic === "Arc length and sector area") {
+      explanationContainer.innerHTML = `
+        <h3>${chapter} - ${topic}</h3>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Wcv0f5PpTv0?si=_1M8U8OeJMm1T2w0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>        <br><hr><br>
+<p>A sector is a slice of a circle, like a piece of pizza. The curved edge of the slice is called the arc. There are two types: a minor sector (the small slice) and a major sector (the big slice). In exams, you’re usually given the angle of the sector and the radius of the circle.
+
+The key idea is that a sector is just a fraction of the whole circle. Since a full circle is 360°, the fraction is simply the angle of the sector divided by 360. For example, if the angle is 90°, that’s 90/360 = 1/4 of the circle.
+
+To find the area of a sector, use the formula:
+
+Area of sector
+=
+angle
+360
+×
+𝜋
+𝑟
+2
+Area of sector=
+360
+angle
+	​
+
+×πr
+2
+
+To find the length of the arc, use the formula:
+
+Arc length
+=
+angle
+360
+×
+2
+𝜋
+𝑟
+Arc length=
+360
+angle
+	​
+
+×2πr
+
+For example, if the angle is 70° and the radius is 14 cm, the area of the sector is 
+(
+70
+/
+360
+)
+×
+𝜋
+×
+14
+2
+=
+120
+ 
+cm
+2
+(70/360)×π×14
+2
+=120cm
+2
+, and the arc length is 
+(
+70
+/
+360
+)
+×
+2
+𝜋
+×
+14
+=
+17.1
+ 
+cm
+(70/360)×2π×14=17.1cm.
+
+In short, just remember: the angle tells you what fraction of the circle you’re working with, then multiply that fraction by the formula for area or circumference of the full circle.</p>
+<br>        
+<p><strong>Key formulas</strong></p>
+        <ul>
+          <li>Radians: L = rθ, A = ½r²θ</li>
+          <li>Degrees: L = (θ/360)·2πr, A = (θ/360)·πr²</li>
+        </ul>
+        <div style="margin-top:16px;padding:16px;border:1px solid #e5e7eb;border-radius:8px;">
+          <h4>Quick calculator</h4>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div>
+              <label>Radius r</label><br>
+              <input id="arcR" type="number" step="any" min="0" placeholder="e.g. 7">
+            </div>
+            <div>
+              <label>Angle θ</label><br>
+              <input id="arcTheta" type="number" step="any" placeholder="e.g. 60">
+            </div>
+            <div>
+              <label>Units</label><br>
+              <select id="arcMode">
+                <option value="deg">Degrees (°)</option>
+                <option value="rad">Radians</option>
+              </select>
+            </div>
+            <button onclick="calcArc()" style="padding:10px 14px;background:#0077b6;border:none;color:#fff;border-radius:6px;cursor:pointer;">Calculate</button>
+          </div>
+          <div id="arcOut" style="margin-top:12px;"></div>
+        </div>
+      `;
+      if (window.MathJax?.typesetPromise) MathJax.typesetPromise([explanationContainer]);
+    } else {
+      explanationContainer.innerHTML = `
+        <h3>${chapter} - ${topic}</h3>
+        <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/tGw3QRAa4E8?si=IRc5PJFdZFSz2CBo"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+    <br>
+    <hr>
+    <br>
+    <h3>Integers</h3>
+<p>Integers are whole numbers that can be positive, negative, or zero. Imagine a number line: numbers on the right are positive, numbers on the left are negative, and the middle is zero. For example, –3, –2, –1, 0, 1, 2, 3 are all integers.</p>
+
+<h3>HCF and LCM</h3>
+<p>HCF (Highest Common Factor) is the biggest number that can divide two or more numbers exactly. For example, the HCF of 12 and 18 is 6. LCM (Lowest Common Multiple) is the smallest number that two or more numbers can both divide into. For example, the LCM of 4 and 6 is 12. Think of HCF as sharing things into equal groups, and LCM as when two rhythms meet together.</p>
+
+<h3>Prime Numbers</h3>
+<p>Prime numbers are special numbers that can only be divided by 1 and themselves. For example, 2, 3, 5, 7, and 11 are primes. They are like the building blocks of all other numbers, because any number can be broken down into prime factors.</p>
+
+<h3>Significant Figures (Sig Figs)</h3>
+<p>Significant figures are the important digits in a number. All digits 1–9 are always significant. Zeros at the beginning don’t count, zeros between numbers do count, and zeros at the end only count if there’s a decimal. For example, 0.0045 has 2 significant figures, 105 has 3, and 12.0 has 3.</p>
+
+<h3>Decimal Places</h3>
+<p>Decimal places tell us how many digits appear after the decimal point. For example, 2.5 has 1 decimal place, 3.141 has 3 decimal places. Rounding to decimal places means keeping only the number of digits you’re asked for after the decimal.</p>`; }
+  }
+  </script>
+  
+</body>
+</html>
